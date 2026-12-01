@@ -28,3 +28,18 @@ Start the server:
 ```
 
 Open `http://127.0.0.1:8000/docs` to explore and test the API.
+
+## AI support endpoint
+
+`POST /ai-support` accepts a customer name and question. It uses Groq
+to categorize the question as delivery, refund, product, or other, and
+returns a suggested support reply.
+
+The assistant cannot access real orders or process refunds.
+
+### Setup
+
+1. Install dependencies: `pip install -r requirements.txt`
+2. Set the `GROQ_API_KEY` environment variable.
+3. Start the app: `python -m uvicorn main:app --reload`
+4. Open `http://127.0.0.1:8000/docs` and test `/ai-support`.
