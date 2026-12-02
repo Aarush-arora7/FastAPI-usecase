@@ -1,7 +1,7 @@
 from fastapi import FastAPI, HTTPException
 from groq import Groq, RateLimitError, APIConnectionError, APIStatusError
 from typing import Annotated, Literal
-from pydantic import BaseModel, ConfigDict, StringConstraints
+from pydantic import BaseModel, ConfigDict, StringConstraints, ValidationError
 
 app = FastAPI()
 
@@ -110,12 +110,18 @@ def ai_support(request: SupportRequest):
             detail="The AI service returned an error. Please try again later."
         )
 
-    result = AIResult.model_validate_json(
-        response.choices[0].message.content
-    )
+    try:
+        result = AIResult.model_validate_json(
+            response.choices[0].message.content
+        )
+    except ValidationError:
+        raise HTTPException(
+            status_code=502,
+            detail="The AI service returned an invalid reply. Please try again later.",
+        )
 
     return {
         "name": request.name,
         "category": result.category,
-        "reply": result.reply
+        "reply": result.reply,
     }
