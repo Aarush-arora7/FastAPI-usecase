@@ -1,0 +1,34 @@
+[
+  {
+    "question": "Where is my order?",
+    "expected_category": "delivery"
+  },
+  {
+    "question": "How long until the money goes back on my card?",
+    "expected_category": "refund"
+  },
+  {
+    "question": "Will this charger work with an iPhone 15?",
+    "expected_category": "product"
+  },
+  {
+    "question": "How do I change the email address on my account?",
+    "expected_category": "other"
+  },
+  {
+    "question": "The tracking page has said 'label created' for a week. Has it actually shipped?",
+    "expected_category": "delivery"
+  },
+  {
+    "question": "My package arrived late and I no longer need it. Can I get my money back?",
+    "expected_category": "refund"
+  },
+  {
+    "question": "My headphones arrived yesterday, but only one side works. How can I fix it?",
+    "expected_category": "product"
+  },
+  {
+    "question": "I can't sign in. The password reset email never came.",
+    "expected_category": "other"
+  }
+]

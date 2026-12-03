@@ -43,3 +43,13 @@ The assistant cannot access real orders or process refunds.
 2. Set the `GROQ_API_KEY` environment variable.
 3. Start the app: `python -m uvicorn main:app --reload`
 4. Open `http://127.0.0.1:8000/docs` and test `/ai-support`.
+
+## Support classifier evaluation
+
+Run `python evaluate_support.py` with `GROQ_API_KEY` set in your terminal.
+
+The script sends eight labeled support questions to `/ai-support` and
+compares the returned categories with the expected labels in `eval_cases.json`.
+It also reports request errors.
+
+Baseline on this evaluation set: 8/8 correct, 0 request errors.
