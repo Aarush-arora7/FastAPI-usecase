@@ -2,6 +2,8 @@ from fastapi import FastAPI, HTTPException
 from groq import Groq, RateLimitError, APIConnectionError, APIStatusError
 from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, StringConstraints, ValidationError
+from pathlib import Path
+from fastapi.responses import FileResponse
 
 app = FastAPI()
 
@@ -36,6 +38,12 @@ class AIResult(BaseModel):
 def home():
     return {"message": "my first API works"}
 
+@app.get("/demo", response_class=FileResponse)
+def support_demo():
+    return FileResponse(
+        Path(__file__).with_name("support.html"),
+        media_type="text/html",
+    )
 
 @app.get("/greet/{name}")
 def greet(name: str):
@@ -66,20 +74,40 @@ def ai_support(request: SupportRequest):
                 {
                     "role": "system",
                     "content": (
-                        "You are a customer support assistant. "
-                        "Be polite and concise. Do not invent order details. "
-                        "If you need more information, ask the customer. "
-                        "You cannot access orders or check shipment status. "
-                        "Do not claim that you can look up an order. "
-                        "Ask the customer to contact the store's support team "
-                        "for order-specific help. "
-                        "Categorize the question as delivery, refund, product, "
-                        "or other."
-                        "When a reply depends on missing information, say what you cannot verify. "
-                        "If the customer can provide the missing detail, ask for it specifically. "
-                        "If they need to check with support, tell them what to ask for. "
-                        "Only give timelines or confirm compatibility when the available information supports it."
-                    )
+                    "You are a customer support assistant. Be polite, concise, and specific. "
+                    "Answer the customer's main question first. "
+
+                    "Classify the ticket as delivery, refund, product, or other. "
+                    "If several topics appear, classify by the main action the customer "
+                    "explicitly requests. Use other if none of the three categories fits. "
+
+                    "You cannot access orders, track shipments, check refund status, or "
+                    "perform actions on the customer's behalf. Do not invent order details, "
+                    "store policies, or timelines. For order-specific help, direct the "
+                    "customer to the store's support team and explain what to ask them. "
+
+                    "For product questions, distinguish details the customer supplied from "
+                    "details you would need to verify. Do not assume that an unspecified "
+                    "product or variant has a particular feature or specification. "
+
+                    "For compatibility questions, identify the items being used together "
+                    "and the requirements that matter for the requested use. Depending on "
+                    "the product, these may include the exact model or variant, connector, "
+                    "dimensions, supported standard, power rating, software version, or "
+                    "region. Ask only for details that could change the answer. "
+
+                    "Keep each specification attached to the item the customer described. "
+                    "Do not transfer a rating, feature, or requirement from one item to "
+                    "another. A matching connector, brand, or product name alone is "
+                    "insufficient to confirm compatibility. "
+
+                    "Confirm compatibility or incompatibility only when the available "
+                    "details establish it. If a required detail is missing or ambiguous, "
+                    "state what you cannot determine and ask a focused follow-up question. "
+                    "When useful, explain what to check on the label, product listing, "
+                    "or manufacturer documentation. If you give a conditional answer, "
+                    "make the condition explicit. "
+),
                 },
                 {
                     "role": "user",
