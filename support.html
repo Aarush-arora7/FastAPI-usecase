@@ -4,18 +4,174 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI Support Desk</title>
+
+  <style>
+    :root {
+      font-family: system-ui, sans-serif;
+      color: #161d29;
+      background: #f3f6fa;
+      line-height: 1.6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+    }
+
+    main {
+      width: min(100% - 2rem, 42rem);
+      margin: clamp(2rem, 9vw, 6rem) auto 2rem;
+    }
+
+    header {
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(2.25rem, 7vw, 3.5rem);
+      font-weight: 750;
+      letter-spacing: -0.05em;
+      line-height: 1.1;
+    }
+
+    header p {
+      margin: 0;
+      color: #465469;
+    }
+
+    form,
+    #result {
+      padding: clamp(1.25rem, 4vw, 2rem);
+      border: 1px solid #d5dee9;
+      border-radius: 1rem;
+      background: #fff;
+    }
+
+    form {
+      box-shadow: 0 0.75rem 2.5rem rgb(25 49 80 / 7%);
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 650;
+    }
+
+    textarea,
+    button {
+      font: inherit;
+    }
+
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 7rem;
+      padding: 0.75rem 0.875rem;
+      border: 1px solid #8898ad;
+      border-radius: 0.625rem;
+      color: inherit;
+      background: #fcfdff;
+      resize: vertical;
+    }
+
+    textarea::placeholder {
+      color: #53627a;
+    }
+
+    :is(textarea, button):focus-visible {
+      outline: 3px solid #315ed1;
+      outline-offset: 3px;
+    }
+
+    button {
+      margin-top: 1rem;
+      padding: 0.625rem 1.125rem;
+      border: 1px solid transparent;
+      border-radius: 0.625rem;
+      color: #fff;
+      background: #264dbb;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    button:hover:enabled {
+      background: #1d3c94;
+    }
+
+    button:disabled {
+      background: #4a608b;
+      cursor: wait;
+    }
+
+    #status {
+      margin: 1rem 0 0;
+      color: #465469;
+    }
+
+    #status:empty {
+      margin: 0;
+    }
+
+    #result {
+      margin-top: 1rem;
+      overflow-wrap: anywhere;
+    }
+
+    #result h2 {
+      margin: 0 0 0.625rem;
+      font-size: 1.25rem;
+    }
+
+    #result p {
+      margin: 0;
+    }
+
+    #category {
+      display: inline-block;
+      padding: 0.125rem 0.625rem;
+      border-radius: 1rem;
+      color: #25459c;
+      background: #e9efff;
+      font-size: 0.875rem;
+      text-transform: capitalize;
+    }
+
+    #result #reply {
+      margin-top: 0.875rem;
+      white-space: pre-wrap;
+    }
+
+    @media (max-width: 30rem) {
+      button {
+        width: 100%;
+      }
+    }
+  </style>
 </head>
 <body>
   <main>
-    <h1>AI Support Desk</h1>
+    <header>
+      <h1>AI Support Desk</h1>
+      <p>Ask a question about delivery, refunds, or products.</p>
+    </header>
 
     <form id="support-form">
-      <label for="question">What do you need help with?</label><br>
-      <textarea id="question" rows="4" required></textarea><br>
+      <label for="question">What do you need help with?</label>
+      <textarea
+        id="question"
+        rows="4"
+        placeholder="Can I return an item I bought last week?"
+        required
+      ></textarea>
       <button type="submit">Get support</button>
     </form>
 
     <p id="status" role="status"></p>
+
     <section id="result" aria-live="polite" hidden>
       <h2>Support reply</h2>
       <p>Category: <strong id="category"></strong></p>
