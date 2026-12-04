@@ -75,6 +75,10 @@ def ai_support(request: SupportRequest):
                         "for order-specific help. "
                         "Categorize the question as delivery, refund, product, "
                         "or other."
+                        "When a reply depends on missing information, say what you cannot verify. "
+                        "If the customer can provide the missing detail, ask for it specifically. "
+                        "If they need to check with support, tell them what to ask for. "
+                        "Only give timelines or confirm compatibility when the available information supports it."
                     )
                 },
                 {
