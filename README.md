@@ -1,55 +1,48 @@
-# My First FastAPI Application
+# AI Support Desk
 
-This is a FastAPI application that receives requests and returns JSON responses.
-It validates incoming data, checks for required fields, and provides a default
-name when one is not supplied.
+A FastAPI demo that classifies customer questions as delivery, refund, product,
+or other and drafts a suggested reply. It uses Groq to generate the response and
+Pydantic to validate its structure.
 
-## Routes
+[Try the live demo](https://fastapi-usecase.onrender.com/demo)
 
-- `GET /` — returns a welcome message.
-- `GET /greet/{name}` — returns a greeting for the supplied name.
-- `GET /square/{number}` — returns the number and its square.
-- `POST /support` — receives a name and question, then confirms that the
-  question was received. The name defaults to `Anonymous` if omitted.
+Try asking **“Will this USB-C charger work with my 65 W laptop?”** The assistant
+should ask for the charger model or its power rating before confirming
+compatibility. The demo has no access to real orders, shipments, or refunds.
 
-## Run the project
+## Run locally on Windows
 
-Create a virtual environment and install the dependencies:
+From the repository folder, run these commands in PowerShell:
 
 ```powershell
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-Start the server:
-
-```powershell
+$env:GROQ_API_KEY = "your-groq-api-key"
 .\.venv\Scripts\python.exe -m uvicorn main:app --reload
 ```
 
-Open `http://127.0.0.1:8000/docs` to explore and test the API.
+Open the [local demo](http://127.0.0.1:8000/demo) or the
+[interactive API docs](http://127.0.0.1:8000/docs).
 
-## AI support endpoint
+## API
 
-`POST /ai-support` accepts a customer name and question. It uses Groq
-to categorize the question as delivery, refund, product, or other, and
-returns a suggested support reply.
+Send a JSON body to `POST /ai-support`. The optional `name` field defaults to
+`Anonymous`.
 
-The assistant cannot access real orders or process refunds.
+```json
+{"question": "Can I return an item I bought last week?"}
+```
 
-### Setup
+The response contains `name`, `category`, and `reply`.
 
-1. Install dependencies: `pip install -r requirements.txt`
-2. Set the `GROQ_API_KEY` environment variable.
-3. Start the app: `python -m uvicorn main:app --reload`
-4. Open `http://127.0.0.1:8000/docs` and test `/ai-support`.
+## Evaluate classification
 
-## Support classifier evaluation
+With `GROQ_API_KEY` set, run:
 
-Run `python evaluate_support.py` with `GROQ_API_KEY` set in your terminal.
+```powershell
+.\.venv\Scripts\python.exe evaluate_support.py
+```
 
-The script sends eight labeled support questions to `/ai-support` and
-compares the returned categories with the expected labels in `eval_cases.json`.
-It also reports request errors.
-
-Baseline on this evaluation set: 8/8 correct, 0 request errors.
+The script compares the predicted categories with the labels in `eval_cases.json`
+and reports request errors. The recorded baseline was **8/8 correct with
+0 request errors** on those eight examples.
